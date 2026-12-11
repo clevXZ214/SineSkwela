@@ -1,6 +1,4 @@
-/* =========================================
-   THEME TOKENS: NETFLIX-STYLE DARK & LIGHT
-   ========================================= */
+
 :root,
 [data-theme="dark"] {
   --bg-page: #0b0b0d;
@@ -70,9 +68,6 @@ body {
   padding: 0 1.5rem;
 }
 
-/* =========================================
-   TOP NAVIGATION BAR
-   ========================================= */
 .topbar {
   position: sticky;
   top: 0;
@@ -157,9 +152,6 @@ body {
   border-color: transparent;
 }
 
-/* =========================================
-   BUTTONS
-   ========================================= */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -251,9 +243,6 @@ body {
   color: var(--accent-red);
 }
 
-/* =========================================
-   HERO SPOTLIGHT BANNER
-   ========================================= */
 .hero-spotlight {
   position: relative;
   min-height: 450px;
@@ -344,9 +333,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* =========================================
-   POSTER GRID SECTION
-   ========================================= */
 .poster-section {
   padding: 1.5rem 0 2.5rem;
 }
@@ -455,9 +441,6 @@ body {
   color: #d4d4d8;
 }
 
-/* =========================================
-   WORKSPACE & SOCIAL CRITIQUE FEED
-   ========================================= */
 .workspace-layout {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -622,7 +605,6 @@ body {
   color: var(--text-secondary);
 }
 
-/* Feed Toolbar */
 .feed-toolbar {
   display: flex;
   justify-content: space-between;
@@ -640,7 +622,6 @@ body {
   color: var(--text-primary);
 }
 
-/* Film Feed Cards */
 .film-feed {
   display: flex;
   flex-direction: column;
@@ -870,7 +851,6 @@ body {
   color: #111114;
 }
 
-/* Clickable Timestamp Pill inside Comments */
 .timestamp-jump {
   background-color: rgba(229, 9, 20, 0.16);
   color: var(--accent-red);
@@ -904,9 +884,6 @@ body {
   color: var(--text-primary);
 }
 
-/* =========================================
-   THEATER INFO MODAL
-   ========================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1006,7 +983,6 @@ body {
   margin-top: 1.25rem;
 }
 
-/* Footer */
 .site-footer {
   border-top: 1px solid var(--border-color);
   background-color: var(--bg-surface);
@@ -1022,7 +998,6 @@ body {
   gap: 1rem;
 }
 
-/* Responsive Breakpoints */
 @media (max-width: 900px) {
   .workspace-layout {
     grid-template-columns: 1fr;
