@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SINE SKWELA | Student Indie Film &amp; Critique Collective</title>
+  <link rel="stylesheet" href="webstyle.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">SS</span>
+        <span class="brand-text">SINE<strong>SKWELA</strong></span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#spotlight" class="nav-link active">Home</a>
+        <a href="#poster-row" class="nav-link">Top Posters</a>
+        <a href="#screening-feed" class="nav-link">Critique Feed</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search films or directors..." aria-label="Search films" />
+        <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="Toggle Light or Dark Mode">
+          ☀ Light Mode
+        </button>
+        <button type="button" class="btn btn-primary" id="openComposerBtn">+ Upload Film</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Netflix-Style Hero Spotlight Banner -->
+    <section id="spotlight" class="hero-spotlight">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-gradient"></div>
+      <div class="container hero-content">
+        <span class="top-badge" id="heroRankBadge">SCREENING ROOM OPEN</span>
+        <h1 class="hero-title" id="heroTitle">Your Film Belongs Here.</h1>
+        <div class="hero-meta" id="heroMeta">
+          <span class="rating-star">★ 5.0</span>
+          <span>2026</span>
+          <span id="heroRuntime">Short Film</span>
+          <span id="heroGenre">All Genres</span>
+          <span class="hd-tag">HD</span>
+        </div>
+        <p class="hero-synopsis" id="heroSynopsis">
+          No student films have been uploaded yet. Click '+ Upload Film' to submit your short film, attach a poster, and receive timestamped critique from peers on SINE SKWELA.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-play" id="heroWatchBtn">▶ Watch &amp; Critique</button>
+          <button type="button" class="btn btn-glass" id="heroLikeBtn">♡ Appreciate (0)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poster Showcase Strip -->
+    <section id="poster-row" class="poster-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2>TOP Student Cuts This Week</h2>
+          <span class="section-hint">Click any poster to open Theater Info or spotlight the film</span>
+        </div>
+        <div class="poster-grid" id="posterGrid"></div>
+      </div>
+    </section>
+
+    <!-- Main Community Feed & Upload Workspace -->
+    <section id="screening-feed" class="container workspace-layout">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="panel">
+          <p class="eyebrow">Student Filmmaker Collective</p>
+          <h3>Rough Cuts &amp; Honest Notes</h3>
+          <p class="muted">
+            Upload your student film, attach a poster frame, and get timestamped suggestions (e.g., <strong>01:15</strong>) from fellow directors on SINE SKWELA.
+          </p>
+          <div class="stats-pair">
+            <div>
+              <strong id="totalFilmsCount">0</strong>
+              <span>Films</span>
+            </div>
+            <div>
+              <strong id="totalNotesCount">0</strong>
+              <span>Suggestions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Filter by Genre</h3>
+          <div class="genre-list" id="genreFilters">
+            <button type="button" class="genre-btn active" data-genre="all">All Genres</button>
+            <button type="button" class="genre-btn" data-genre="Drama">Drama</button>
+            <button type="button" class="genre-btn" data-genre="Documentary">Documentary</button>
+            <button type="button" class="genre-btn" data-genre="Thriller">Thriller</button>
+            <button type="button" class="genre-btn" data-genre="Experimental">Experimental</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Film Uploader + Facebook-Style Critique Feed -->
+      <div class="feed-column">
+        <!-- Upload Composer -->
+        <div class="panel composer-panel" id="composerPanel">
+          <div class="composer-header">
+            <h2>Submit a Film to SINE SKWELA</h2>
+            <button type="button" class="text-btn" id="toggleComposerBtn">Hide Form</button>
+          </div>
+
+          <form id="filmUploadForm" class="upload-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="filmTitle">Film Title</label>
+                <input type="text" id="filmTitle" placeholder="e.g., Heavy Crown (Director's Cut)" required />
+              </div>
+              <div class="field">
+                <label for="directorName">Director / Student Name</label>
+                <input type="text" id="directorName" placeholder="e.g., Joaquin Santos" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="filmGenre">Genre</label>
+                <select id="filmGenre">
+                  <option value="Drama">Drama</option>
+                  <option value="Documentary">Documentary</option>
+                  <option value="Thriller">Thriller</option>
+                  <option value="Experimental">Experimental</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filmRuntime">Runtime</label>
+                <input type="text" id="filmRuntime" placeholder="e.g., 04:30" />
+              </div>
+              <div class="field">
+                <label for="filmGear">Camera / Gear Used</label>
+                <input type="text" id="filmGear" placeholder="e.g., Sony ZV-E10 / iPhone" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="feedbackFocus">Feedback Needed Most</label>
+              <input type="text" id="feedbackFocus" placeholder="e.g., Pacing around 01:20, color grade, sound mix" required />
+            </div>
+
+            <div class="field">
+              <label for="filmSynopsis">Synopsis &amp; Director's Note</label>
+              <textarea id="filmSynopsis" rows="2" placeholder="Briefly describe your story and what viewers should critique..." required></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="posterFile">Upload Poster Image (.jpg / .png)</label>
+                <input type="file" id="posterFile" accept="image/*" />
+              </div>
+              <div class="field">
+                <label for="videoFile">Upload Video File (.mp4 / .webm)</label>
+                <input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="videoUrl">Or Paste YouTube / Video Link</label>
+              <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+
+            <div class="composer-footer">
+              <span class="form-hint" id="uploadStatus">Ready to publish to the poster row and community feed.</span>
+              <button type="submit" class="btn btn-primary">Publish Film</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sort & Count Toolbar -->
+        <div class="feed-toolbar">
+          <span id="feedLabel">Showing 0 student screening(s)</span>
+          <div class="sort-group">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect">
+              <option value="recent">Most Recent</option>
+              <option value="likes">Most Appreciated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Social Feed Cards -->
+        <div id="filmFeed" class="film-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Theater Info Modal (Triggered by Clicking Any Poster) -->
+  <div class="modal-backdrop" id="theaterModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      <div class="modal-grid">
+        <div class="modal-poster-wrap" id="modalPosterWrap"></div>
+        <div class="modal-details">
+          <span class="eyebrow" id="modalGenre">Genre</span>
+          <h2 id="modalTitle">Film Title</h2>
+          <p class="modal-sub" id="modalDirector">Directed by Student</p>
+          <div class="modal-specs">
+            <span id="modalRuntime">Runtime: N/A</span>
+            <span id="modalGear">Gear: Standard</span>
+            <span id="modalLikes">♥ 0 Likes</span>
+          </div>
+          <p class="modal-synopsis" id="modalSynopsis"></p>
+          <div class="feedback-banner">
+            <strong>Director's Request:</strong> <span id="modalFeedback"></span>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="modalWatchBtn">▶ Jump to Screening &amp; Critique</button>
+            <button type="button" class="btn btn-icon" id="modalSpotlightBtn">Set as Hero Spotlight</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>SINE SKWELA</strong> — Student Indie Filmmakers &amp; Critique Platform</p>
+      <p>External HTML • CSS • JS Architecture</p>
+    </div>
+  </footer>
+
+  <script src="webscript.js"></script>
+</body>
+</html>
