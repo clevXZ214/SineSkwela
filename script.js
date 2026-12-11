@@ -2,35 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "sine_skwela_cinema_final_v1";
   const THEME_KEY = "sine_skwela_theme";
 
-  /* =========================================================================
-     [ADD YOUR FILMS HERE]
-     Keep this array empty if you only want films uploaded via the webpage form,
-     OR paste film objects inside `defaultFilms` once you put your poster & video
-     files into your project folder (e.g., `posters/myfilm.jpg`, `videos/myfilm.mp4`).
-
-     EXAMPLE OBJECT TO COPY & UNCOMMENT LATER:
-     {
-       id: 1,
-       title: "Your Film Title",
-       director: "Your Name",
-       initials: "YN",
-       genre: "Drama", // Options: "Drama", "Documentary", "Thriller", "Experimental"
-       runtime: "04:30",
-       gear: "Sony ZV-E10",
-       postedAt: "Today",
-       posterUrl: "posters/your-poster.jpg", // <-- PUT YOUR POSTER FILE PATH HERE
-       posterGradient: "linear-gradient(135deg, #450a0a 0%, #18181b 60%, #7f1d1d 100%)",
-       feedbackFocus: "Pacing around 01:15, color grading, and sound design",
-       synopsis: "Write a short description of your film here.",
-       videoType: "file", // Use "file" for local .mp4/.webm OR "embed" for YouTube embed URL
-       videoSrc: "videos/your-film.mp4", // <-- PUT YOUR VIDEO FILE PATH OR EMBED LINK HERE
-       likes: 0,
-       likedByUser: false,
-       comments: []
-     }
-     ========================================================================= */
   const defaultFilms = [
-    // Paste your film object(s) here when your poster and video files are ready!
+
   ];
 
   let films = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultFilms;
@@ -40,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let spotlightFilmId = films[0]?.id || null;
   let modalFilmId = null;
 
-  // DOM Elements
   const htmlEl = document.documentElement;
   const themeToggleBtn = document.getElementById("themeToggleBtn");
   const posterGrid = document.getElementById("posterGrid");
@@ -56,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalFilmsCount = document.getElementById("totalFilmsCount");
   const totalNotesCount = document.getElementById("totalNotesCount");
 
-  // Spotlight DOM Elements
   const heroBackdrop = document.getElementById("heroBackdrop");
   const heroRankBadge = document.getElementById("heroRankBadge");
   const heroTitle = document.getElementById("heroTitle");
@@ -66,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroWatchBtn = document.getElementById("heroWatchBtn");
   const heroLikeBtn = document.getElementById("heroLikeBtn");
 
-  // Modal DOM Elements
   const theaterModal = document.getElementById("theaterModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
   const modalPosterWrap = document.getElementById("modalPosterWrap");
@@ -81,9 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalWatchBtn = document.getElementById("modalWatchBtn");
   const modalSpotlightBtn = document.getElementById("modalSpotlightBtn");
 
-  // =========================================
-  // 1. DARK / LIGHT MODE TOGGLE
-  // =========================================
   function applyTheme(theme) {
     htmlEl.setAttribute("data-theme", theme);
     localStorage.setItem(THEME_KEY, theme);
@@ -98,9 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
     applyTheme(current === "dark" ? "light" : "dark");
   });
 
-  // =========================================
-  // 2. HELPERS & STATE PERSISTENCE
-  // =========================================
   function saveState() {
     const cleanData = films.map((f) => ({
       ...f,
@@ -126,7 +90,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return div.innerHTML;
   }
 
-  // Converts timestamps like "01:15" inside sanitized comment text into clickable jump buttons
   function formatCommentWithTimestamps(rawText, filmId) {
     const safe = escapeHTML(rawText);
     return safe.replace(/\b(\d{1,2}):([0-5]\d)\b/g, (match, mins, secs) => {
@@ -135,9 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // =========================================
-  // 3. SPOTLIGHT BANNER, POSTER ROW & THEATER MODAL
-  // =========================================
   function updateSpotlight(film) {
     if (!film) {
       spotlightFilmId = null;
@@ -282,9 +242,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderFeed();
   });
 
-  // =========================================
-  // 4. SCREENING FEED & COMMENTS RENDER
-  // =========================================
   function renderVideoStage(film) {
     if (film.videoType === "sample" || film.videoType === "file") {
       return `
@@ -345,7 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
       card.className = "film-card";
       card.dataset.id = film.id;
 
-      // Sort pinned "Helpful" comments to the top
       const sortedComments = film.comments
         .map((c, idx) => ({ ...c, originalIndex: idx }))
         .sort((a, b) => Number(Boolean(b.helpful)) - Number(Boolean(a.helpful)));
@@ -438,9 +394,6 @@ document.addEventListener("DOMContentLoaded", () => {
     totalNotesCount.textContent = films.reduce((sum, f) => sum + f.comments.length, 0);
   }
 
-  // =========================================
-  // 5. UPLOAD FILM & INTERACTIVE LISTENERS
-  // =========================================
   function parseVideoLink(url) {
     if (!url) return { type: "placeholder", src: "" };
     if (url.includes("youtube.com/watch?v=")) {
@@ -510,7 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   filmFeed.addEventListener("click", (e) => {
-    // 1. Like / Appreciate button
+
     const likeBtn = e.target.closest(".like-btn");
     if (likeBtn) {
       const filmId = Number(likeBtn.dataset.id);
@@ -526,7 +479,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 2. Focus comment input
     const focusBtn = e.target.closest(".focus-comment-btn");
     if (focusBtn) {
       const card = focusBtn.closest(".film-card");
@@ -535,7 +487,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 3. Clickable timestamp jump inside comments
     const tsBtn = e.target.closest(".timestamp-jump");
     if (tsBtn) {
       const filmId = Number(tsBtn.dataset.filmId);
@@ -550,7 +501,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 4. Mark comment as Helpful (pins to top)
     const helpfulBtn = e.target.closest(".helpful-btn");
     if (helpfulBtn) {
       const filmId = Number(helpfulBtn.dataset.filmId);
@@ -564,7 +514,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 5. Delete film post
     const deleteBtn = e.target.closest(".delete-film-btn");
     if (deleteBtn) {
       const filmId = Number(deleteBtn.dataset.id);
@@ -627,7 +576,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderFeed();
   });
 
-  // Initial Render
   updateSpotlight(films[0] || null);
   renderPosters();
   renderFeed();
